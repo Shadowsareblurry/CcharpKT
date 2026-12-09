@@ -14,7 +14,7 @@ namespace KT6_Order
             if (source == null) throw new ArgumentNullException(nameof(source));
             if (comparer == null) throw new ArgumentNullException(nameof(comparer));
 
-            // Шаг 1. Считаем количество элементов первым проходом энумератора.
+            
             int count = 0;
             IEnumerator<T> counter = source.GetEnumerator();
             try
@@ -26,13 +26,11 @@ namespace KT6_Order
                 counter.Dispose();
             }
 
-            // Массив-результат — единственная коллекция, и только для хранения.
+            
             T[] items = new T[count];
             if (count == 0) return items;
 
-            // Шаг 2. Второй проход: сначала пробуем Reset у того же энумератора.
-            // Часть источников (например, yield-методы) Reset не поддерживает —
-            // тогда берём свежий GetEnumerator.
+           
             IEnumerator<T> filler = source.GetEnumerator();
             try
             {
@@ -53,8 +51,8 @@ namespace KT6_Order
                 filler.Dispose();
             }
 
-            // Шаг 3. Сортировка вставками по индексам массива.
-            // Компаратор > 0 значит "левый элемент должен стоять правее" — сдвигаем.
+            
+            
             for (int i = 1; i < items.Length; i++)
             {
                 T current = items[i];
