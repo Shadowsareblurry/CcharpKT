@@ -1,4 +1,4 @@
-KT #7 — TemperatureController
+KT 7 — TemperatureController
 
 Запуск в VS Code:
 1. Распакуйте архив.
