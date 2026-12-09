@@ -3,10 +3,7 @@ using System.Collections.Generic;
 
 namespace KT6_Order
 {
-    /// <summary>
-    /// Собственная сортировка последовательности без встроенных средств:
-    /// перебор входа — только через IEnumerator (MoveNext / Current / Reset).
-    /// </summary>
+   
     public static class SequenceSorter
     {
         public static IEnumerable<T> Order<T>(IEnumerable<T> source, Func<T, T, int> comparer)
