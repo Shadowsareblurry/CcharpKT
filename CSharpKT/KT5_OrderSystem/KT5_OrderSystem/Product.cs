@@ -9,7 +9,6 @@ namespace KT5_OrderSystem
 
         private string _name;
 
-        // set не принимает null / пустую строку / одни пробелы
         public string Name
         {
             get => _name;
@@ -31,13 +30,13 @@ namespace KT5_OrderSystem
             Price = newPrice;
         }
 
-        // Снаружи только чтение, изменение — через AddStock и TryReserve
+        
         public int Stock { get; private set; }
 
-        // init: задаётся при создании, по умолчанию General
+     
         public string Category { get; init; } = "General";
 
-        // Вычисляемое свойство, без хранения
+        // Вычисляемое свойство, без хранения. вкладышь 7
         public bool IsAvailable => Stock > 0;
 
         public Product(string name, decimal price, int stock, string category = null)
@@ -57,7 +56,7 @@ namespace KT5_OrderSystem
                 Category = category;
         }
 
-        // Пополнение склада: отклоняет qty <= 0
+        // Пополнение склада: отклоняет qty <= 0. вкладышь 8
         public void AddStock(int qty)
         {
             if (qty <= 0)
@@ -66,7 +65,7 @@ namespace KT5_OrderSystem
         }
 
         // true — если остатка хватает (тогда он уменьшается),
-        // false — если не хватает (ничего не меняется)
+        // false — если не хватает (ничего не меняется). вкладышь 9
         public bool TryReserve(int qty)
         {
             if (qty <= 0 || qty > Stock)
