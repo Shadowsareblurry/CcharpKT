@@ -69,7 +69,7 @@ namespace KT4
                 }
                 else
                 {
-                    // такой элемент уже есть, повторно не добавляем
+               
                     return;
                 }
             }
@@ -91,7 +91,6 @@ namespace KT4
             return false;
         }
 
-        // обход по возрастанию: левое поддерево, узел, правое поддерево
         public IEnumerator<T> GetEnumerator()
         {
             CustomList<T> sorted = new CustomList<T>();
