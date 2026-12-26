@@ -28,7 +28,6 @@ namespace TableReading
         List<T> ToList();
     }
 
-    // методы, доступные после выбора источника
     public interface ISourceConfig<T> : ITableReader<T>
     {
         ISourceConfig<T> WithHeader();
@@ -51,7 +50,6 @@ namespace TableReading
         ITableReader<T> Fail();
     }
 
-    // методы настройки конкретного поля после Map
     public interface IMapBuilder<T, R> : ITableReader<T>
     {
         IMapBuilder<T, R> FromColumn(string columnName);
@@ -63,7 +61,6 @@ namespace TableReading
         IMapBuilder<T, R> Validate(Func<R, T, bool> predicate, string errorMessage);
     }
 
-    // единое состояние конфигурации и чтения
     public sealed class TableReaderCore<T> : ITableReader<T>, ISourceConfig<T>, IErrorsConfig<T>, IConflictConfig<T>
     {
         private enum SourceKind { None, Csv, Xlsx }
@@ -92,7 +89,7 @@ namespace TableReading
         public ISourceConfig<T> Delimiter(char delimiter) { _delimiter = delimiter; return this; }
         public ISourceConfig<T> Encoding(System.Text.Encoding encoding) { _encoding = encoding; return this; }
 
-        // селектор x => x.Prop даёт имя свойства, которое заполняем при чтении
+
         public IMapBuilder<T, R> Map<R>(Expression<Func<T, R>> selector)
         {
             var body = selector.Body;
@@ -105,7 +102,6 @@ namespace TableReading
             return new MapWrapper<T, R>(this, field);
         }
 
-        // валидация записи целиком
         public ITableReader<T> Validate(Func<T, bool> predicate, string errorMessage)
         {
             _recordChecks.Add((predicate, errorMessage));
@@ -150,7 +146,6 @@ namespace TableReading
                 var record = Activator.CreateInstance<T>();
                 string error = null;
 
-                // заполнение полей записи
                 for (int i = 0; i < _fields.Count && error == null; i++)
                 {
                     var f = _fields[i];
@@ -180,12 +175,10 @@ namespace TableReading
                     f.Property.SetValue(record, value);
                 }
 
-                // валидация записи целиком
                 if (error == null)
                     foreach (var (check, message) in _recordChecks)
                         if (!check(record)) { error = $"{message} (строка {rowIndex})"; break; }
 
-                // стратегия ошибок
                 if (error != null)
                 {
                     switch (_errors)
@@ -196,7 +189,6 @@ namespace TableReading
                     }
                 }
 
-                // стратегия дубликатов
                 if (_conflictKey != null && _conflict != ConflictStrategy.None)
                 {
                     object key = _conflictKey(record);
@@ -220,7 +212,6 @@ namespace TableReading
             return result;
         }
 
-        // столбец по имени (только с WithHeader), по индексу либо по порядку Map
         private string GetCell(List<string> row, Dictionary<string, int> columns, FieldConfig<T> f, int order, int rowIndex)
         {
             int index;
@@ -251,14 +242,12 @@ namespace TableReading
         public string ValidatorMessage;
     }
 
-    // источник данных: заголовок + перечисление строк
     internal interface ITableSource : IDisposable
     {
         List<string> Header { get; }
         IEnumerable<List<string>> ReadRows();
     }
 
-    // разбор CSV с учётом кавычек
     internal sealed class CsvSource : ITableSource
     {
         private readonly StreamReader _reader;
@@ -315,7 +304,6 @@ namespace TableReading
         }
     }
 
-    // чтение xlsx через ClosedXML
     internal sealed class XlsxSource : ITableSource
     {
         private readonly XLWorkbook _workbook;
@@ -353,7 +341,6 @@ namespace TableReading
         public void Dispose() => _workbook.Dispose();
     }
 
-    // прокси, транслирующий вызовы в общее состояние
     internal abstract class ReaderProxy<T> : ITableReader<T>
     {
         protected readonly TableReaderCore<T> Core;
