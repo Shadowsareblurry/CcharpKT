@@ -2,7 +2,6 @@ using System;
 
 namespace KT5_OrderSystem
 {
-    // товар + количество
     public class OrderItem
     {
         
