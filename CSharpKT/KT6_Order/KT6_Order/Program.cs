@@ -27,7 +27,6 @@ namespace KT6_Order
             IEnumerable<int> lazy = GenerateSquares(4);
             PrintResult("Генератор (yield)  ", SequenceSorter.Order(lazy, (a, b) => a.CompareTo(b)));
 
-            // 6. Проверка аргументов
             try
             {
                 SequenceSorter.Order<int>(null!, (a, b) => 0);
