@@ -6,7 +6,6 @@ namespace KT4
     {
         static void Main()
         {
-            // CustomList
             CustomList<int> numbers = new CustomList<int>();
             numbers.Add(50);
             numbers.Add(10);
@@ -35,7 +34,6 @@ namespace KT4
                 Console.Write(s + " ");
             Console.WriteLine();
 
-            // BinaryTree
             BinaryTree<int> tree = new BinaryTree<int>();
             tree.Add(50);
             tree.Add(30);
@@ -61,7 +59,6 @@ namespace KT4
                 Console.Write(s + " ");
             Console.WriteLine();
 
-            // Heap
             Heap<int> heap = new Heap<int>();
             heap.Add(15);
             heap.Add(42);
