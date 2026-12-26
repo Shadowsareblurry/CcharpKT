@@ -7,7 +7,6 @@ namespace KT5_OrderSystem
 {
     public enum OrderStatus { Draft, Confirmed, Shipped, Cancelled }
 
-    // Заказ: позиции, статус, Summary вкладышь 1
     public class Order
     {
         public string Number { get; init; }
@@ -37,7 +36,6 @@ namespace KT5_OrderSystem
             if (item == null)
                 throw new ArgumentNullException(nameof(item));
 
-            // Резерв товара: если не хватает — исключение и никаких изменений. вкладышь 2
             if (!item.Product.TryReserve(item.Quantity))
                 throw new InvalidOperationException(string.Format(
                     CultureInfo.InvariantCulture,
@@ -76,8 +74,6 @@ namespace KT5_OrderSystem
 
         public decimal Total => Items.Sum(i => i.Subtotal);
 
-        // свойство: строка строится при первом обращении и кэшируется
-        // до изменения состава заказа или статуса. вкладышь 3
         public string Summary
         {
             get
