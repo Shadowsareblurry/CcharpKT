@@ -46,7 +46,6 @@ public static class Program
         Console.WriteLine("Прочитано товаров: " + products.Count);
         foreach (var p in products) Console.WriteLine(p);
 
-        // демонстрация ThrowOnFirstError: сыр с ценой -5 уронит чтение
         var stream2 = new MemoryStream(Encoding.UTF8.GetBytes(Csv));
               try
         {
