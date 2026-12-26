@@ -4,7 +4,6 @@ using System.Collections.Generic;
 
 namespace KT4
 {
-    // Max-куча: наверху всегда наибольший элемент
     public class Heap<T> : IEnumerable<T> where T : IComparable<T>
     {
         private T[] _items;
@@ -91,8 +90,7 @@ namespace KT4
             _items[b] = tmp;
         }
 
-        // вывод по порядку: от большего к меньшему.
-        // куча не меняется — работаем с копией массива
+     
         public IEnumerator<T> GetEnumerator()
         {
             T[] copy = new T[_count];
